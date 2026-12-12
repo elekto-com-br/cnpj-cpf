@@ -11,11 +11,11 @@
     <!-- NuGet Package Configuration -->
     <PackageId>Elekto.BrazilianDocuments</PackageId>
     <Title>Brazilian Documents (CPF/CNPJ)</Title>
-    <Version>1.4.2</Version>
+    <Version>1.4.3</Version>
     <Authors>Elekto Produtos Financeiros</Authors>
     <Company>Elekto</Company>
     <Description>High-performance, zero-allocation validation for Brazilian documents (CNPJ and CPF). Supports the new alphanumeric CNPJ format introduced by Brazilian Federal Revenue Service.</Description>
-    <PackageReleaseNotes>v1.4.2: Cnpj.IsValid and Cnpj.TryParse now trim the whitespace around a CNPJ, as the constructor already did, so that a CNPJ padded past 18 characters, as in a fixed-width field, is valid through all three. Cpf now trims whitespace and NUL around a CPF in any format, and through a span as well, where it used to accept surrounding spaces only on an unformatted string of up to 14 characters, and takes a plus sign anywhere as punctuation, as it did the minus. Cpf no longer depends on the current culture: 1.4.1 also took a sign in the culture's own form, such as the U+2212 minus of Swedish, and now only + and - count; apart from that, no input that 1.4.1 accepted is rejected. Trimming allocates nothing, and validating an unformatted CPF takes about a third less time.</PackageReleaseNotes>
+    <PackageReleaseNotes>v1.4.3: Security update of a dependency; the library's code is the same as in 1.4.2. The netstandard2.0 build, which serves .NET Framework, now depends on System.Text.Json 10.0.16 instead of 10.0.14, which has two denial of service vulnerabilities of high severity: CVE-2026-128145 (crafted JSON uses excessive CPU) and CVE-2026-136570 (property names cached without limit exhaust the memory). An application that cannot update yet can reference System.Text.Json 10.0.16 directly. The net8.0, net9.0, net10.0 and net11.0 builds depend on no package: they use the System.Text.Json of the installed runtime, which .NET fixed in 10.0.16 and 11.0.1.</PackageReleaseNotes>
     <PackageTags>cnpj;cpf;brazil;brazilian;validation;documents;receita-federal</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/elekto-com-br/cnpj-cpf</PackageProjectUrl>
